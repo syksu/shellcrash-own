@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Build the install archive for ShellCrash-own from the upstream baseline
-# plus this repository's maintained scripts.
+# Build the install archive for ShellCrash-own from the merged runtime tree.
+# Also refreshes the repo-root ShellCrash.tar.gz used by online install.
 set -euo pipefail
 
 VERSION="${1:-}"
@@ -13,15 +13,19 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
-# 1) start from the upstream ShellCrash.tar.gz baseline
+# 1) start from the current ShellCrash.tar.gz baseline
 tar -xzf "$ROOT/ShellCrash.tar.gz" -C "$STAGE"
 
 # 2) overlay the runtime scripts maintained in this repository
 cp -a "$ROOT/scripts/." "$STAGE/"
 
-# 3) keep the upstream version file (package version, not the repo release tag)
+# 3) package version comes from the repository version file
 cp -f "$ROOT/version" "$STAGE/version"
 
+# 4) refresh repo-root ShellCrash.tar.gz (online install downloads this)
+tar -czf "$ROOT/ShellCrash.tar.gz" -C "$STAGE" .
+
+# 5) release asset
 mkdir -p "$ROOT/release"
 ASSET="$ROOT/release/ShellCrash-own-$VERSION.tar.gz"
 tar -czf "$ASSET" -C "$STAGE" .
@@ -32,4 +36,5 @@ tar -czf "$ASSET" -C "$STAGE" .
 )
 
 echo "built: $ASSET"
+echo "refreshed: $ROOT/ShellCrash.tar.gz"
 echo "wrote: $ROOT/release/SHA256SUMS-$VERSION"

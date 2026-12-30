@@ -30,7 +30,7 @@ Removed:
 Metadata changes:
 
 - added self-maintained repository docs (`README.md`, `UPSTREAM.md`, `NOTICE.md`)
-- added `deploy/build-release.sh`
+- added `deploy/build-release.sh` (refreshes repo-root `ShellCrash.tar.gz` from `scripts/` for online install)
 - `install.sh`: default `url` changed to this repository's GitHub raw URL; error link updated
 - repository references rewritten to this repo: `servers.list`, update/help links, rule list URLs;
   `rules/ShellClash*.ini` renamed to `ShellCrash*.ini`
