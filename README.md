@@ -2,7 +2,7 @@
 
 基于上游 [juewuy/ShellCrash](https://github.com/juewuy/ShellCrash) 的 `1.9.4`（tag `1.9.4`，提交 `0b7f7161b0e71d9930c43190f46325bfa4aa426e`，2026-02-15）的自维护快照，面向 iKuai 路由器使用。
 
-当前版本：`v1.2.1`（上游 `1.9.4`）
+当前版本：`v1.2.2`（上游 `1.9.4`）
 
 ## 维护范围
 
@@ -53,7 +53,7 @@ wget -q --no-check-certificate -O /tmp/install.sh $url/install.sh && sh /tmp/ins
 
 ```sh
 mkdir -p /tmp/SC_tmp
-tar -xzf ShellCrash-own-1.2.1.tar.gz -C /tmp/SC_tmp
+tar -xzf ShellCrash-own-1.2.2.tar.gz -C /tmp/SC_tmp
 ```
 
 2. 初始化（指定持久目录）：
@@ -72,13 +72,13 @@ sh /etc/log/ShellCrash/menu.sh
 ## 构建与发布
 
 ```sh
-bash deploy/build-release.sh 1.2.1
+bash deploy/build-release.sh 1.2.2
 ```
 
 产物：
 
-- `release/ShellCrash-own-1.2.1.tar.gz`
-- `release/SHA256SUMS-1.2.1`
+- `release/ShellCrash-own-1.2.2.tar.gz`
+- `release/SHA256SUMS-1.2.2`
 
 ## 校验
 

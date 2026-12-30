@@ -1,9 +1,9 @@
 . "$CRASHDIR"/libs/web_get.sh
 
 get_bin() { #专用于项目内部文件的下载
-    [ -z "$update_url" ] && update_url=https://testingcf.jsdelivr.net/gh/syksu/shellcrash-own@master
+    [ -z "$update_url" ] && update_url=https://testingcf.jsdelivr.net/gh/syksu/shellcrash-own@main
     if [ -n "$url_id" ]; then
-		[ -n "$release_type" ] && rt="$release_type" || rt=main
+		rt=main # 本仓库只有 main 分支
         if [ "$url_id" = 101 -o "$url_id" = 104 ]; then
             bin_url="$(grep "$url_id" "$CRASHDIR"/configs/servers.list | awk '{print $3}')@$rt/$2" #jsdelivr特殊处理
         else
