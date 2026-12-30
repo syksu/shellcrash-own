@@ -2,7 +2,7 @@
 
 基于上游 [juewuy/ShellCrash](https://github.com/juewuy/ShellCrash) 的 `1.9.4`（tag `1.9.4`，提交 `0b7f7161b0e71d9930c43190f46325bfa4aa426e`，2026-02-15）的自维护快照，面向 iKuai 路由器使用。
 
-当前版本：`v1.5.0`（上游 `1.9.4`）
+当前版本：`v1.5.1`（上游 `1.9.4`）
 
 ## iKuai 持久化目录（实测）
 
@@ -43,7 +43,7 @@ wget -q --no-check-certificate -O /tmp/install.sh $url/install.sh && sh /tmp/ins
 
 ```sh
 mkdir -p /tmp/SC_tmp
-tar -xzf ShellCrash-own-1.5.0.tar.gz -C /tmp/SC_tmp
+tar -xzf ShellCrash-own-1.5.1.tar.gz -C /tmp/SC_tmp
 ```
 
 2. 初始化（指定持久目录）：
@@ -90,7 +90,7 @@ api.sh update scripts                # 在线更新管理脚本（会跑 init.sh
   - 移除其它架构及 `hfs.exe`
 - 移除：`docker/`、`Dockerfile`、`.github/`（上游 CI 与自动发布）
 - `install.sh` 默认安装源、`servers.list`、各更新/规则 URL 全部改为 zrco 镜像：`https://zrco.cc/gh/syksu/shellcrash-own/main`（国内网络可直连，不依赖 GitHub）
-- 版本号改为自维护版本 `1.9.4-own-1.5.0`（`version` / `bin/version`）；移除上游才能提供的 clashpre 选项与公共 TG 机器人
+- 版本号改为自维护版本 `1.9.4-own-1.5.1`（`version` / `bin/version`）；移除上游才能提供的 clashpre 选项与公共 TG 机器人
 - **内核与数据下载全部走本仓库**：安装时 `init.sh` 会把 `update_url` 设为 `$url`（zrco 镜像）；`get_bin` 从 `$update_url/bin/...` 取 Mihomo / SingBoxR / SingBox 内核、geodata、面板、证书，分支固定 `main`
 - **iKuai 适配依赖上游自带逻辑（不改脚本）**：
   - 安装目录应选持久分区 **`/etc/log/ShellCrash`**（iKuai 的 `/` 是 initrd 内存盘，`/etc/log` 才是磁盘分区）
@@ -101,13 +101,13 @@ api.sh update scripts                # 在线更新管理脚本（会跑 init.sh
 ## 构建与发布
 
 ```sh
-bash deploy/build-release.sh 1.5.0
+bash deploy/build-release.sh 1.5.1
 ```
 
 产物：
 
-- `release/ShellCrash-own-1.5.0.tar.gz`
-- `release/SHA256SUMS-1.5.0`
+- `release/ShellCrash-own-1.5.1.tar.gz`
+- `release/SHA256SUMS-1.5.1`
 
 ## 校验
 

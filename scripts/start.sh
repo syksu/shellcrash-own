@@ -45,7 +45,7 @@ start)
         start_l
     elif [ -f /etc/rc.common ] && grep -q 'procd' /proc/1/comm; then
         /etc/init.d/shellcrash start
-    elif [ "$USER" = "root" ] && grep -q 'systemd' /proc/1/comm; then
+    elif [ "$(id -u 2>/dev/null)" = "0" ] && grep -q 'systemd' /proc/1/comm; then
 		FragmentPath=$(systemctl show -p FragmentPath shellcrash | sed 's/FragmentPath=//')
 		[ -f "$FragmentPath" ] && {
 			sed -i "s#^ExecStart=.*#ExecStart=$COMMAND >/dev/null#" "$FragmentPath"
@@ -78,7 +78,7 @@ stop)
         kill -TERM "$(cat "$TMPDIR/shellcrash.pid")" 2>/dev/null
         rm -f "$TMPDIR/shellcrash.pid"
         stop_firewall
-    elif [ "$USER" = "root" ] && grep -q 'systemd' /proc/1/comm; then
+    elif [ "$(id -u 2>/dev/null)" = "0" ] && grep -q 'systemd' /proc/1/comm; then
         systemctl stop shellcrash.service >/dev/null 2>&1
     elif [ -f /etc/rc.common ] && grep -q 'procd' /proc/1/comm; then
         /etc/init.d/shellcrash stop >/dev/null 2>&1

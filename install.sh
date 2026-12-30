@@ -280,7 +280,7 @@ setversion() {
 [ -w "/var/mnt/cfg/firewall" ] && systype=ng_snapshot   #NETGEAR设备
 
 #检查root权限
-if [ "$USER" != "root" -a -z "$systype" ]; then
+if [ "$(id -u 2>/dev/null)" != "0" -a -z "$systype" ]; then
     echo 当前用户:$USER
     $echo "\033[31m请尽量使用root用户（不要直接使用sudo命令！）执行安装!\033[0m"
     echo "-----------------------------------------------"
@@ -291,8 +291,14 @@ fi
 if [ -n "$(echo $url | grep master)" ]; then
     setversion
 fi
-#获取版本信息
-webget /tmp/version "$url/version" echooff
+#获取版本信息（带重试，避免一次瞬时失败就显示空版本）
+i=0
+while [ "$i" -lt 3 ]; do
+    webget /tmp/version "$url/version" echooff
+    [ "$result" = "200" ] && [ -s /tmp/version ] && break
+    i=$((i + 1))
+    sleep 1
+done
 [ "$result" = "200" ] && versionsh=$(cat /tmp/version)
 rm -rf /tmp/version
 
