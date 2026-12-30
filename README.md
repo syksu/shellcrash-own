@@ -2,7 +2,7 @@
 
 基于上游 [juewuy/ShellCrash](https://github.com/juewuy/ShellCrash) 的 `1.9.4`（tag `1.9.4`，提交 `0b7f7161b0e71d9930c43190f46325bfa4aa426e`，2026-02-15）的自维护快照，面向 iKuai 路由器使用。
 
-当前版本：`v1.1.0`（上游 `1.9.4`）
+当前版本：`v1.2.0`（上游 `1.9.4`）
 
 ## 维护范围
 
@@ -13,7 +13,8 @@
   - 数据：`bin/geodata/`、`bin/dashboard/`、`bin/fix/`、`bin/clashfm.tar.gz`、`bin/version`、`bin/release_version`
   - 移除其它架构及 `hfs.exe`
 - 移除：`docker/`、`Dockerfile`、`.github/`（上游 CI 与自动发布）
-- `install.sh` 默认安装源改为本仓库：`https://raw.githubusercontent.com/syksu/shellcrash-own/main`
+- `install.sh` 默认安装源、`servers.list`、各更新/帮助/规则 URL 全部改为本仓库 `https://raw.githubusercontent.com/syksu/shellcrash-own/main`
+- 版本号改为自维护版本 `1.9.4-own-1.2.0`（`version` / `bin/version`）；移除上游才能提供的 clashpre 选项与公共 TG 机器人
 - **iKuai 适配依赖上游自带逻辑（不改脚本）**：
   - 安装目录应选持久分区 **`/etc/log/ShellCrash`**（iKuai 的 `/` 是 initrd 内存盘，`/etc/log` 才是磁盘分区）
   - 上游 `init.sh` 检测 `/bin/ash` 后会把入口脚本 shebang 批量改为 `/bin/ash`
@@ -52,7 +53,7 @@ wget -q --no-check-certificate -O /tmp/install.sh $url/install.sh && sh /tmp/ins
 
 ```sh
 mkdir -p /tmp/SC_tmp
-tar -xzf ShellCrash-own-1.1.0.tar.gz -C /tmp/SC_tmp
+tar -xzf ShellCrash-own-1.2.0.tar.gz -C /tmp/SC_tmp
 ```
 
 2. 初始化（指定持久目录）：
@@ -71,13 +72,13 @@ sh /etc/log/ShellCrash/menu.sh
 ## 构建与发布
 
 ```sh
-bash deploy/build-release.sh 1.1.0
+bash deploy/build-release.sh 1.2.0
 ```
 
 产物：
 
-- `release/ShellCrash-own-1.1.0.tar.gz`
-- `release/SHA256SUMS-1.1.0`
+- `release/ShellCrash-own-1.2.0.tar.gz`
+- `release/SHA256SUMS-1.2.0`
 
 ## 校验
 

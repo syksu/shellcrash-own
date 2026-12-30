@@ -11,11 +11,6 @@ private_bot() {
 	echo -e "请向\033[32m你申请的机器人\033[33m而不是BotFather！\033[0m"
 	url_tg=https://api.telegram.org/bot${TOKEN}/getUpdates
 }
-public_bot() {
-	echo -e "请向机器人：\033[32;4mhttps://t.me/ShellCrashtg_bot\033[0m"
-	TOKEN=publictoken
-	url_tg=https://tgbot.jwsc.eu.org/publictoken/getUpdates
-}
 tg_push_token(){
 	push_TG="$TOKEN"
 	setconfig push_TG "$TOKEN"
@@ -42,7 +37,7 @@ set_bot() {
 	read -p "我已经发送完成(1/0) > " res
 	if [ "$res" = 1 ]; then
 		get_chatid
-		[ -z "$chat_ID" ] && [ "$TOKEN" != 'publictoken' ] && {
+		[ -z "$chat_ID" ] && {
 			echo -e "\033[31m无法获取对话ID，请返回重新设置或手动输入ChatID！\033[0m"
 			echo -e "通常访问 \033[32;4m$url_tg\033[0m \n\033[36m即可看到ChatID\033[0m"
 			read -p "请手动输入ChatID > " chat_ID

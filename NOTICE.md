@@ -17,5 +17,9 @@ Modifications by syksu (2026-12-30):
 - Added `deploy/build-release.sh` to build the install tar from the upstream
   baseline plus this repository's `scripts/`.
 - `install.sh`: default `url` now points to this repository.
-- No runtime code changes. iKuai adaptation is done by upstream `init.sh`
+- Replaced upstream repository/update/help URLs and version strings with this
+  repository's own; renamed `ShellClash*.ini` rules to `ShellCrash*.ini`.
+- Removed upstream-only clashpre download option and the upstream public Telegram
+  bot service.
+- No functional runtime changes; iKuai adaptation is done by upstream `init.sh`
   at install time.

@@ -213,7 +213,7 @@ set_bot_tg(){
 		set_bot_tg
 	;;
 	2)
-		if [ -n "$chat_ID" ] && [ -n "$push_TG" ] && [ "$push_TG" != 'publictoken' ]; then
+		if [ -n "$chat_ID" ] && [ -n "$push_TG" ]; then
 			read -p "检测到已经绑定了TG推送BOT，是否直接使用？(1/0) > " res
 			if [ "$res" = 1 ]; then
 				TOKEN="$push_TG"

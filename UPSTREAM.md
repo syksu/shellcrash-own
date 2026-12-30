@@ -32,6 +32,11 @@ Metadata changes:
 - added self-maintained repository docs (`README.md`, `UPSTREAM.md`, `NOTICE.md`)
 - added `deploy/build-release.sh`
 - `install.sh`: default `url` changed to this repository's GitHub raw URL; error link updated
+- repository references rewritten to this repo: `servers.list`, update/help links, rule list URLs;
+  `rules/ShellClash*.ini` renamed to `ShellCrash*.ini`
+- version strings changed to the self-maintained version (`1.9.4-own-*`)
+- removed upstream-only clashpre download option and the upstream public Telegram bot service
+- removed upstream `juewuy` URLs from rule presets (`ai.list` now points to this repo)
 
 No runtime code was modified for this initial snapshot. iKuai adaptation
 (`/bin/ash` shebangs, conservative-mode startup, cron watchdog) is done by the
