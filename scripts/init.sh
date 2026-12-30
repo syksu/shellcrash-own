@@ -114,6 +114,23 @@ else
     echo -e "\033[33m无法写入环境变量！请检查安装权限！\033[0m"
     exit 1
 fi
+
+#iKuai：写持久化启动口子文件（镜像里的 /etc/oemrc 与 /etc/profile 通用钩子会调用它们）
+if [ -d /usr/ikuai/script -a -d /etc/log ]; then
+	cat > /etc/log/boot.sh <<EOF
+#!/bin/sh
+SC=$CRASHDIR
+[ -x "\$SC/start.sh" ] || exit 0
+[ -f "\$SC/.dis_startup" ] && exit 0
+export shtype=ash
+/bin/ash "\$SC/start.sh" init
+EOF
+	chmod 755 /etc/log/boot.sh
+	cat > /etc/log/profile.sh <<EOF
+[ -x $CRASHDIR/start.sh ] && alias $my_alias="ash $CRASHDIR/menu.sh"
+[ -d $CRASHDIR ] && export CRASHDIR="$CRASHDIR"
+EOF
+fi
 #梅林/Padavan额外设置
 [ -n "$initdir" ] && {
 	touch "$initdir"
