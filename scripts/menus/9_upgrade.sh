@@ -843,7 +843,7 @@ setdb() {
             ;;
         2)
             db_type=meta_xd
-            setconfig external_ui_url "https://raw.githubusercontent.com/syksu/shellcrash-own/update/bin/dashboard/meta_xd.tar.gz"
+            setconfig external_ui_url "https://zrco.cc/gh/syksu/shellcrash-own/main/bin/dashboard/meta_xd.tar.gz"
             dbdir
             ;;
         3)

@@ -1,13 +1,11 @@
 . "$CRASHDIR"/libs/set_proxy.sh
 
 webget(){	
-	if pidof CrashCore >/dev/null; then
-		setproxy #设置临时代理
-		url=$(printf '%s\n' "$2" |
-		sed -e 's#https://.*jsdelivr.net/gh/syksu/shellcrash-own[@|/]#https://raw.githubusercontent.com/syksu/shellcrash-own/#' )
-	else
-		url=$(printf '%s\n' "$2" |
-		sed 's#https://raw.githubusercontent.com/syksu/shellcrash-own/#https://testingcf.jsdelivr.net/gh/syksu/shellcrash-own@#')
+	url=$(printf '%s\n' "$2" |
+		sed -e 's#https://raw.githubusercontent.com/syksu/shellcrash-own/#https://zrco.cc/gh/syksu/shellcrash-own/#' \
+			-e 's#https://[^/]*jsdelivr\.net/gh/syksu/shellcrash-own[@/]#https://zrco.cc/gh/syksu/shellcrash-own/#' )
+	if pidof CrashCore >/dev/null && ! echo "$url" | grep -q '^https://zrco\.cc/'; then
+		setproxy #设置临时代理（zrco 镜像直连，不走临时代理）
 	fi
 	#参数【$1】代表下载目录，【$2】代表在线地址
 	#参数【$3】代表输出显示，【$4】不启用重定向
@@ -22,7 +20,7 @@ webget(){
 			certificate='--no-check-certificate'
 		fi
 		wget -Y on $agent $progress $redirect $certificate --timeout=3 -O "$1" "$url" && return 0 #成功则退出否则重试
-		wget -Y off $agent $progress $redirect $certificate --timeout=5 -O "$1" "$2"
+		wget -Y off $agent $progress $redirect $certificate --timeout=5 -O "$1" "$url"
 		return $?
 	elif curl --version >/dev/null 2>&1; then
 		[ "$3" = "echooff" ] && progress='-s' || progress='-#'
@@ -41,13 +39,13 @@ webget(){
 		[ "$result" = "200" ] && return 0 #成功则退出否则重试
 		export https_proxy=""
 		export http_proxy=""
-		result=$(curl $agent -w '%{http_code}' --connect-timeout 5 $progress $redirect $certificate -o "$1" "$2")
+		result=$(curl $agent -w '%{http_code}' --connect-timeout 5 $progress $redirect $certificate -o "$1" "$url")
 		[ "$result" = "200" ]
 		return $?
 	elif ckcmd wget;then
 		[ "$3" = "echooff" ] && progress='-q'
 		wget -Y on $progress -O "$1" "$url" && return 0 #成功则退出否则重试
-		wget -Y off $progress -O "$1" "$2"
+		wget -Y off $progress -O "$1" "$url"
 		return $?
 	else
 		echo "No Curl or Wget！！！"

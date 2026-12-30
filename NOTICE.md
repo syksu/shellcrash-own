@@ -16,7 +16,7 @@ Modifications by syksu (2026-12-30):
   documentation (`README.md`, `UPSTREAM.md`, this `NOTICE.md`).
 - Added `deploy/build-release.sh` to build the install tar from the upstream
   baseline plus this repository's `scripts/`.
-- `install.sh`: default `url` now points to this repository.
+- `install.sh`: default `url` now points to the zrco mirror of this repository.
 - Replaced upstream repository/update/help URLs and version strings with this
   repository's own; renamed `ShellClash*.ini` rules to `ShellCrash*.ini`.
 - Removed upstream-only clashpre download option and the upstream public Telegram

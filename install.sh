@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copyright (C) Juewuy
 
-[ -z "$url" ] && url="https://raw.githubusercontent.com/syksu/shellcrash-own/main"
+[ -z "$url" ] && url="https://zrco.cc/gh/syksu/shellcrash-own/main"
 type bash &>/dev/null && shtype=bash || shtype=sh
 [ -n "$(echo -e | grep e)" ] && echo=echo || echo='echo -e'
 echo "***********************************************"

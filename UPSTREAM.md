@@ -31,7 +31,7 @@ Metadata changes:
 
 - added self-maintained repository docs (`README.md`, `UPSTREAM.md`, `NOTICE.md`)
 - added `deploy/build-release.sh` (refreshes repo-root `ShellCrash.tar.gz` from `scripts/` for online install)
-- `install.sh`: default `url` changed to this repository's GitHub raw URL; error link updated
+- `install.sh`: default `url` changed to the zrco mirror (`https://zrco.cc/gh/syksu/shellcrash-own/main`); error link updated
 - repository references rewritten to this repo: `servers.list`, update/help links, rule list URLs;
   `rules/ShellClash*.ini` renamed to `ShellCrash*.ini`
 - version strings changed to the self-maintained version (`1.9.4-own-*`)

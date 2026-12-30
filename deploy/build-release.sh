@@ -19,6 +19,13 @@ tar -xzf "$ROOT/ShellCrash.tar.gz" -C "$STAGE"
 # 2) overlay the runtime scripts maintained in this repository
 cp -a "$ROOT/scripts/." "$STAGE/"
 
+# 2b) overlay the maintained list files (public/ + provider lists) — keep them in sync with the repo
+for f in servers.list fake_ip_filter.list fallback_filter.list task.list; do
+    cp -f "$ROOT/public/$f" "$STAGE/$f"
+done
+cp -f "$ROOT/rules/clash_providers/clash_providers.list" "$STAGE/clash_providers.list"
+cp -f "$ROOT/rules/singbox_providers/singbox_providers.list" "$STAGE/singbox_providers.list"
+
 # 3) package version comes from the repository version file
 cp -f "$ROOT/version" "$STAGE/version"
 
