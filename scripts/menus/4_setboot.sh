@@ -71,6 +71,11 @@ setboot() {
                     setconfig start_old "$start_old"
                     "$CRASHDIR"/start.sh stop
 
+                elif [ -d /usr/ikuai/script ] && [ -f /etc/oemrc ]; then
+                    echo -e "\033[32m改为使用 iKuai 启动钩子（/etc/oemrc → /etc/log/boot.sh）启动服务！！\033[0m"
+                    start_old=OFF
+                    setconfig start_old "$start_old"
+                    "$CRASHDIR"/start.sh stop
                 else
                     echo -e "\033[31m当前设备不支持以其他模式启动！！\033[0m"
                 fi

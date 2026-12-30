@@ -1,6 +1,8 @@
 check_autostart(){
 	if [ "$start_old" = ON ];then
 		[ ! -f "$CRASHDIR"/.dis_startup ] && return 0
+	elif [ -d /usr/ikuai/script ] && [ -f /etc/oemrc ]; then
+		[ ! -f "$CRASHDIR"/.dis_startup ] && [ -x /etc/log/boot.sh ] && return 0
 	elif [ -f /etc/rc.common -a "$(cat /proc/1/comm)" = "procd" ]; then
 		[ -n "$(find /etc/rc.d -name '*shellcrash')" ] && return 0
 		[ ! -f "$CRASHDIR"/.dis_startup ] && return 0

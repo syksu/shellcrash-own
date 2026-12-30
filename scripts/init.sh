@@ -63,8 +63,12 @@ elif rc-status -r >/dev/null 2>&1; then
     chmod 755 /etc/init.d/shellcrash
     rm -rf "$CRASHDIR"/starts/shellcrash.procd
 else
-    #设为保守模式启动
-    setconfig start_old 已开启
+    #设为保守模式启动（iKuai 有通用启动钩子时，保留用户已经设置的 start_old）
+    if [ -d /usr/ikuai/script ] && [ -f /etc/oemrc ]; then
+        grep -q '^start_old=' "$CFG_PATH" 2>/dev/null || setconfig start_old ON
+    else
+        setconfig start_old 已开启
+    fi
 	rm -rf "$CRASHDIR"/starts/shellcrash.procd
 fi
 rm -rf "$CRASHDIR"/starts/shellcrash.service
