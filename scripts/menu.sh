@@ -235,6 +235,10 @@ case "$1" in
 	"")
 		main_menu
     ;;
+	-a)
+		shift
+		exec "$CRASHDIR"/api.sh "$@"
+	;;
 	-t)
 		shtype=sh
 		ckcmd bash && shtype=bash
@@ -288,6 +292,7 @@ case "$1" in
 		echo " -u 卸载脚本"
 		echo " -i 初始化脚本"
 		echo " -d 测试运行"
+		echo " -a API 接口（JSON）"
 		echo -----------------------------------------
 		echo " crash -s start	启动服务"
 		echo " crash -s stop	停止服务"
