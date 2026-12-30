@@ -4,24 +4,6 @@
 
 当前版本：`v1.5.0`（上游 `1.9.4`）
 
-## 维护范围
-
-- 保留：`scripts/`（基于上游 1.9.4 的运行时脚本，已改为自指本仓库）、`rules/`、`public/`、`install.sh`、`version`、`LICENSE.txt`
-- 保留上游 `ShellCrash.tar.gz` 作为安装包基线（`deploy/build-release.sh` 用它重建 release）
-- `bin/` 只保留 **x86_64（amd64）** 所需文件：
-  - 内核：`bin/meta/`、`bin/singboxp/`、`bin/singboxr/` 下的 `*-amd64.tar.gz`
-  - 数据：`bin/geodata/`、`bin/dashboard/`、`bin/fix/`、`bin/clashfm.tar.gz`、`bin/version`、`bin/release_version`
-  - 移除其它架构及 `hfs.exe`
-- 移除：`docker/`、`Dockerfile`、`.github/`（上游 CI 与自动发布）
-- `install.sh` 默认安装源、`servers.list`、各更新/规则 URL 全部改为 zrco 镜像：`https://zrco.cc/gh/syksu/shellcrash-own/main`（国内网络可直连，不依赖 GitHub）
-- 版本号改为自维护版本 `1.9.4-own-1.5.0`（`version` / `bin/version`）；移除上游才能提供的 clashpre 选项与公共 TG 机器人
-- **内核与数据下载全部走本仓库**：安装时 `init.sh` 会把 `update_url` 设为 `$url`（zrco 镜像）；`get_bin` 从 `$update_url/bin/...` 取 Mihomo / SingBoxR / SingBox 内核、geodata、面板、证书，分支固定 `main`
-- **iKuai 适配依赖上游自带逻辑（不改脚本）**：
-  - 安装目录应选持久分区 **`/etc/log/ShellCrash`**（iKuai 的 `/` 是 initrd 内存盘，`/etc/log` 才是磁盘分区）
-  - 上游 `init.sh` 检测 `/bin/ash` 后会把入口脚本 shebang 批量改为 `/bin/ash`
-  - 无 systemd/procd 的环境会自动启用**保守模式**，并由 cron 守护（`start_legacy_wd.sh`）
-  - **iKuai 持久化启动钩子（通用口子）**：镜像的 `/etc/oemrc` 在 `boot_end` 时若存在 `/etc/log/boot.sh` 就执行；`/etc/profile` 若存在 `/etc/log/profile.sh` 就 source。SC 的 `init.sh` 在 iKuai 上安装/更新时会写这两个文件（启动 `start.sh init`、写 `sc` 别名 / `CRASHDIR`）。ISO 本身不含任何 SC 内容
-
 ## iKuai 持久化目录（实测）
 
 - `/etc/log`：磁盘分区 `/dev/sda5`（测试机 VM300 8G 盘：7.7G 容量、7.3G 可用）——**安装目录选这里**，实际 `CRASHDIR=/etc/log/ShellCrash`
@@ -97,6 +79,24 @@ api.sh task <func> [args...]         # 调 task/task.sh 的函数（update_core/
 api.sh update check                  # 检查脚本新版本
 api.sh update scripts                # 在线更新管理脚本（会跑 init.sh）
 ```
+
+## 维护范围
+
+- 保留：`scripts/`（基于上游 1.9.4 的运行时脚本，已改为自指本仓库）、`rules/`、`public/`、`install.sh`、`version`、`LICENSE.txt`
+- 保留上游 `ShellCrash.tar.gz` 作为安装包基线（`deploy/build-release.sh` 用它重建 release）
+- `bin/` 只保留 **x86_64（amd64）** 所需文件：
+  - 内核：`bin/meta/`、`bin/singboxp/`、`bin/singboxr/` 下的 `*-amd64.tar.gz`
+  - 数据：`bin/geodata/`、`bin/dashboard/`、`bin/fix/`、`bin/clashfm.tar.gz`、`bin/version`、`bin/release_version`
+  - 移除其它架构及 `hfs.exe`
+- 移除：`docker/`、`Dockerfile`、`.github/`（上游 CI 与自动发布）
+- `install.sh` 默认安装源、`servers.list`、各更新/规则 URL 全部改为 zrco 镜像：`https://zrco.cc/gh/syksu/shellcrash-own/main`（国内网络可直连，不依赖 GitHub）
+- 版本号改为自维护版本 `1.9.4-own-1.5.0`（`version` / `bin/version`）；移除上游才能提供的 clashpre 选项与公共 TG 机器人
+- **内核与数据下载全部走本仓库**：安装时 `init.sh` 会把 `update_url` 设为 `$url`（zrco 镜像）；`get_bin` 从 `$update_url/bin/...` 取 Mihomo / SingBoxR / SingBox 内核、geodata、面板、证书，分支固定 `main`
+- **iKuai 适配依赖上游自带逻辑（不改脚本）**：
+  - 安装目录应选持久分区 **`/etc/log/ShellCrash`**（iKuai 的 `/` 是 initrd 内存盘，`/etc/log` 才是磁盘分区）
+  - 上游 `init.sh` 检测 `/bin/ash` 后会把入口脚本 shebang 批量改为 `/bin/ash`
+  - 无 systemd/procd 的环境会自动启用**保守模式**，并由 cron 守护（`start_legacy_wd.sh`）
+  - **iKuai 持久化启动钩子（通用口子）**：镜像的 `/etc/oemrc` 在 `boot_end` 时若存在 `/etc/log/boot.sh` 就执行；`/etc/profile` 若存在 `/etc/log/profile.sh` 就 source。SC 的 `init.sh` 在 iKuai 上安装/更新时会写这两个文件（启动 `start.sh init`、写 `sc` 别名 / `CRASHDIR`）。ISO 本身不含任何 SC 内容
 
 ## 构建与发布
 
