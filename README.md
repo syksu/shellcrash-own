@@ -2,14 +2,19 @@
 
 基于上游 [juewuy/ShellCrash](https://github.com/juewuy/ShellCrash) 的 `1.9.4`（tag `1.9.4`，提交 `0b7f7161b0e71d9930c43190f46325bfa4aa426e`，2026-02-15）的自维护快照，面向 iKuai 路由器使用。
 
-当前版本：`v1.0.0`（上游 `1.9.4`）
+当前版本：`v1.1.0`（上游 `1.9.4`）
 
 ## 维护范围
 
-- 保留：`scripts/`（ShellCrash 运行时脚本）、`rules/`、`public/`、`install.sh`、`version`、`LICENSE.txt`
-- 保留上游 `ShellCrash.tar.gz` 作为安装包基线
-- 移除：`bin/`（各平台内核/面板/geodata 二进制，体积大，运行时按需下载）、`docker/`、`Dockerfile`、`.github/`（上游 CI 与自动发布）
-- **iKuai 适配依赖上游自带逻辑，不改运行时代码**：
+- 保留：`scripts/`（ShellCrash 运行时脚本，**与上游 1.9.4 一致，未改代码**）、`rules/`、`public/`、`install.sh`、`version`、`LICENSE.txt`
+- 保留上游 `ShellCrash.tar.gz` 作为安装包基线（`deploy/build-release.sh` 用它重建 release）
+- `bin/` 只保留 **x86_64（amd64）** 所需文件：
+  - 内核：`bin/meta/`、`bin/singboxp/`、`bin/singboxr/` 下的 `*-amd64.tar.gz`
+  - 数据：`bin/geodata/`、`bin/dashboard/`、`bin/fix/`、`bin/clashfm.tar.gz`、`bin/version`、`bin/release_version`
+  - 移除其它架构及 `hfs.exe`
+- 移除：`docker/`、`Dockerfile`、`.github/`（上游 CI 与自动发布）
+- `install.sh` 默认安装源改为本仓库：`https://raw.githubusercontent.com/syksu/shellcrash-own/main`
+- **iKuai 适配依赖上游自带逻辑（不改脚本）**：
   - 安装目录应选持久分区 **`/etc/log/ShellCrash`**（iKuai 的 `/` 是 initrd 内存盘，`/etc/log` 才是磁盘分区）
   - 上游 `init.sh` 检测 `/bin/ash` 后会把入口脚本 shebang 批量改为 `/bin/ash`
   - 无 systemd/procd 的环境会自动启用**保守模式**，并由 cron 守护（`start_legacy_wd.sh`）
@@ -17,16 +22,37 @@
 ## 环境
 
 - iKuai（x86_64，busybox，root，SSH 可用）
-- 需要外网（下载内核与规则）
+- 可访问 GitHub（首次安装、下载内核与规则时需要）
 - 安装目录 `CRASHDIR=/etc/log/ShellCrash`
 
-## 安装（iKuai）
+## 在线安装（GitHub 直链）
 
-1. 上传 release 的 `ShellCrash-own-<版本>.tar.gz` 到 `/tmp` 并解包：
+```sh
+export url='https://raw.githubusercontent.com/syksu/shellcrash-own/main'
+sh -c "$(curl -kfsSl $url/install.sh)" && . /etc/profile
+```
+
+或者（wget）：
+
+```sh
+export url='https://raw.githubusercontent.com/syksu/shellcrash-own/main'
+wget -q --no-check-certificate -O /tmp/install.sh $url/install.sh && sh /tmp/install.sh && . /etc/profile
+```
+
+安装时：
+
+- 选一个别名（如 `1` = `crash`）
+- **安装目录选 `5`（手动设置安装目录），输入 `/etc/log`** → 实际安装到 `/etc/log/ShellCrash`
+
+> `install.sh` 里已把默认 `url` 设为本仓库的 GitHub raw 地址；不设 `export url` 也可以直接用上述链接。
+
+## 本地安装（release 压缩包）
+
+1. 上传 `ShellCrash-own-<版本>.tar.gz` 到 `/tmp` 并解包：
 
 ```sh
 mkdir -p /tmp/SC_tmp
-tar -xzf ShellCrash-own-1.0.0.tar.gz -C /tmp/SC_tmp
+tar -xzf ShellCrash-own-1.1.0.tar.gz -C /tmp/SC_tmp
 ```
 
 2. 初始化（指定持久目录）：
@@ -42,24 +68,22 @@ CRASHDIR=/etc/log/ShellCrash sh init.sh
 sh /etc/log/ShellCrash/menu.sh
 ```
 
-> 注意：不要装到 `/tmp`、`/etc` 等内存位置（重启会丢）。`/etc/log` 是 iKuai 的磁盘分区。
-
 ## 构建与发布
 
 ```sh
-bash deploy/build-release.sh 1.0.0
+bash deploy/build-release.sh 1.1.0
 ```
 
 产物：
 
-- `release/ShellCrash-own-1.0.0.tar.gz`
-- `release/SHA256SUMS-1.0.0`
+- `release/ShellCrash-own-1.1.0.tar.gz`
+- `release/SHA256SUMS-1.1.0`
 
 ## 校验
 
-- 本仓库 `scripts/` 与上游 `1.9.4` 的 `scripts/` 一致（`diff -r` 为空），运行时无改动
-- 上游 `init.sh` 的 iKuai 适配已在真机验证（主路由 `/etc/log/ShellCrash`：入口脚本 shebang=`/bin/ash`、保守模式启动、cron 守护）
-- `ShellCrash.tar.gz` 基线来自上游 tag `1.9.4`
+- `scripts/` 与上游 `1.9.4` 的 `scripts/` 一致（`diff -r` 为空），运行时无改动
+- release tar 与上游 `ShellCrash.tar.gz` 解出内容一致（基线时 diff 0）
+- iKuai 适配（`/bin/ash` shebang、保守模式、cron 守护）已在真机验证（主路由 `/etc/log/ShellCrash`）
 
 ## 许可
 

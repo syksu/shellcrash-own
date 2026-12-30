@@ -13,22 +13,25 @@ This repository is an independently maintained snapshot, not a fork with upstrea
 
 ## Snapshot changes
 
-Removed:
-
-- `bin/` (per-platform core/dashboard/geodata binaries and archives; downloaded at runtime)
-- `docker/`, `Dockerfile`
-- `.github/` (upstream CI and automatic release workflows)
-- upstream `README.md` / `README_CN.md` moved to `docs/`
-
 Kept:
 
 - `scripts/`, `rules/`, `public/`, `install.sh`, `version`, `LICENSE.txt`
 - upstream `ShellCrash.tar.gz` baseline
+- `bin/` trimmed to x86_64 (amd64): `meta/`, `singboxp/`, `singboxr/` core archives,
+  `geodata/`, `dashboard/`, `fix/`, `clashfm.tar.gz`, `version`, `release_version`
+
+Removed:
+
+- other `bin/` architectures and `hfs.exe`
+- `docker/`, `Dockerfile`
+- `.github/` (upstream CI and automatic release workflows)
+- upstream `README.md` / `README_CN.md` moved to `docs/`
 
 Metadata changes:
 
 - added self-maintained repository docs (`README.md`, `UPSTREAM.md`, `NOTICE.md`)
 - added `deploy/build-release.sh`
+- `install.sh`: default `url` changed to this repository's GitHub raw URL; error link updated
 
 No runtime code was modified for this initial snapshot. iKuai adaptation
 (`/bin/ash` shebangs, conservative-mode startup, cron watchdog) is done by the
